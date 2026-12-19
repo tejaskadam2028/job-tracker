@@ -564,6 +564,72 @@ label {
 .item { animation: fade-in-up 0.2s ease both; }
 
 /* ============================================================
+   Modal (Phase 3): add/edit application dialog
+   ============================================================ */
+
+@keyframes modal-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(15 23 42 / 0.5);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--sp-8) var(--sp-4) var(--sp-4);
+  overflow-y: auto;
+  z-index: 60;
+  border: 0;
+  border-radius: 0;
+  animation: modal-overlay-in 0.15s ease both;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 640px;
+  padding: var(--sp-6);
+  animation: modal-in 0.2s ease both;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+.modal-head h2 { margin: 0; }
+
+.modal-close {
+  background: transparent;
+  color: var(--muted);
+  padding: var(--sp-2);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+.modal-close:hover { background: var(--slate-100); color: var(--text); }
+
+.modal .grid { margin-bottom: var(--sp-2); }
+
+@media (max-width: 600px) {
+  .modal-overlay { padding: var(--sp-2); align-items: stretch; }
+  .modal { padding: var(--sp-4); }
+}
+
+/* Page header action row (Add application button) */
+.page-actions { display: flex; justify-content: flex-end; margin: 0 0 var(--sp-4); }
+
+/* ============================================================
    Responsive tweaks
    ============================================================ */
 

@@ -58,8 +58,7 @@ export default function ApplicationForm({ editing, onSave, onCancel }) {
   );
 
   return (
-    <form className="card form" onSubmit={submit} noValidate>
-      <h2>{editing ? 'Edit application' : 'Add application'}</h2>
+    <form onSubmit={submit} noValidate>
       {formError && !Object.keys(errors).length && <p className="error">{formError}</p>}
       <div className="grid">
         {field('company', 'Company *', { maxLength: 100 })}
