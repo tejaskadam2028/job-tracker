@@ -402,20 +402,6 @@ label {
     var(--bg);
 }
 
-.auth { width: 100%; max-width: 420px; }
-.auth .brand-lockup {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--sp-2);
-  color: var(--text);
-  font-weight: 700;
-  font-size: 1.3rem;
-  margin-bottom: var(--sp-6);
-}
-.auth .card { padding: var(--sp-6); }
-.auth h1 { text-align: center; font-size: 1.3rem; margin-bottom: var(--sp-4); }
-
 /* ============================================================
    Stats
    ============================================================ */
@@ -503,8 +489,6 @@ label {
   color: var(--primary);
   font-weight: 700;
 }
-
-.item-head { display: flex; align-items: center; gap: var(--sp-3); }
 
 /* Status badges (pill + tinted bg per status) */
 .badge {
@@ -628,6 +612,129 @@ label {
 
 /* Page header action row (Add application button) */
 .page-actions { display: flex; justify-content: flex-end; margin: 0 0 var(--sp-4); }
+
+/* ============================================================
+   Toast notifications
+   ============================================================ */
+
+.toast-stack {
+  position: fixed;
+  bottom: var(--sp-6);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  z-index: 90;
+  align-items: center;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  background: var(--slate-900);
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  animation: toast-in 0.2s ease both;
+  max-width: min(90vw, 420px);
+}
+.toast-icon { display: inline-flex; flex-shrink: 0; }
+.toast.success .toast-icon { color: #4ade80; }
+.toast.error { background: var(--danger); }
+.toast.error .toast-icon { color: #fff; }
+
+/* ============================================================
+   Confirm dialog
+   ============================================================ */
+
+.confirm-modal { max-width: 440px; }
+.confirm-modal h2 { margin: 0 0 var(--sp-2); }
+.danger-solid { background: var(--danger); }
+.danger-solid:hover:not(:disabled) { background: #b91c1c; }
+
+/* ============================================================
+   List item details (monogram rows, actions, follow-up)
+   ============================================================ */
+
+.item-head { display: flex; align-items: flex-start; gap: var(--sp-3); }
+.item-head h3 { margin: 0; }
+
+.icon-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; }
+
+.job-link { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; font-weight: 500; }
+.job-link:hover { text-decoration: underline; }
+
+.followup { display: flex; align-items: center; gap: 6px; margin-top: var(--sp-2); }
+.followup .due-badge { margin-left: var(--sp-2); }
+
+/* Skeleton list card */
+.skeleton-item { pointer-events: none; }
+.sk-line { height: 12px; margin: 6px 0; }
+.mono-avatar.skeleton { width: 40px; height: 40px; }
+.sk-pill { width: 110px; height: 24px; border-radius: 999px; }
+
+/* ============================================================
+   Auth split layout
+   ============================================================ */
+
+.auth-split {
+  display: flex;
+  width: 100%;
+  max-width: 960px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.auth-pitch {
+  flex: 1;
+  background: linear-gradient(160deg, var(--indigo-700), var(--slate-900));
+  color: #fff;
+  padding: var(--sp-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  display: ;
+}
+.auth-pitch .pitch-brand { color: #fff; display: flex; }
+.auth-pitch h2 { font-size: 1.5rem; line-height: 1.3; margin: 0; }
+
+.pitch-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+.pitch-list li { display: flex; align-items: center; gap: var(--sp-3); color: var(--slate-200); font-size: 0.95rem; }
+.pitch-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.15);
+  color: #a5b4fc;
+  flex-shrink: 0;
+}
+
+.auth-split .auth { max-width: none; width: 420px; flex-shrink: 0; padding: var(--sp-8) var(--sp-6); display: flex; flex-direction: column; justify-content: center; }
+.auth-split .auth .card { padding: 0; border: 0; box-shadow: none; }
+.mobile-only { display: none; margin-bottom: var(--sp-4); }
+.mobile-only.brand-lockup { justify-content: center; display: flex; color: var(--text); }
+
+@media (max-width: 800px) {
+  .auth-split { flex-direction: column; }
+  .auth-pitch { display: none; }
+  .mobile-only.brand-lockup { display: flex; }
+}
 
 /* ============================================================
    Responsive tweaks

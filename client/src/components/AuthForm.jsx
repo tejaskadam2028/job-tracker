@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import { useAuth } from '../hooks/AuthContext.jsx';
-import { BrandLockup } from './icons.jsx';
+import { BrandLockup, CheckIcon } from './icons.jsx';
+
+const POINTS = [
+  'Track every application in one pipeline',
+  'See live counts for each stage',
+  'Never miss a follow-up again',
+];
 
 export default function AuthForm() {
   const { login, register } = useAuth();
@@ -52,27 +58,42 @@ export default function AuthForm() {
 
   return (
     <main className="auth-wrap">
-      <div className="auth">
-        <div className="brand-lockup">
-          <BrandLockup size={36} />
-        </div>
-        <form className="card" onSubmit={submit} noValidate>
-          <h1>{isRegister ? 'Create your account' : 'Welcome back'}</h1>
-          {formError && !Object.keys(errors).length && <p className="error" role="alert">{formError}</p>}
-          {isRegister && field('name', 'Name')}
-          {field('email', 'Email', 'email')}
-          {field('password', 'Password', 'password')}
-          <div className="actions">
-            <button type="submit" disabled={submitting} style={{ flex: 1 }}>
-              {submitting ? 'Please wait…' : isRegister ? 'Create account' : 'Log in'}
-            </button>
+      <div className="auth-split">
+        <aside className="auth-pitch">
+          <div className="pitch-brand"><BrandLockup size={36} /></div>
+          <h2>Organize your job search from application to offer.</h2>
+          <ul className="pitch-list">
+            {POINTS.map((p) => (
+              <li key={p}><span className="pitch-check"><CheckIcon /></span>{p}</li>
+            ))}
+          </ul>
+        </aside>
+
+        <div className="auth">
+          <div className="brand-lockup mobile-only">
+            <BrandLockup size={32} />
           </div>
-          <p className="muted center" style={{ marginTop: 12 }}>
-            <button type="button" className="ghost" onClick={switchMode}>
-              {isRegister ? 'Have an account? Log in' : 'New here? Create an account'}
-            </button>
-          </p>
-        </form>
+          <form className="card" onSubmit={submit} noValidate>
+            <h1>{isRegister ? 'Create your account' : 'Welcome back'}</h1>
+            <p className="muted" style={{ marginBottom: 16 }}>
+              {isRegister ? 'Start tracking applications in under a minute.' : 'Log in to view your pipeline.'}
+            </p>
+            {formError && !Object.keys(errors).length && <p className="error" role="alert">{formError}</p>}
+            {isRegister && field('name', 'Name')}
+            {field('email', 'Email', 'email')}
+            {field('password', 'Password', 'password')}
+            <div className="actions">
+              <button type="submit" disabled={submitting} style={{ flex: 1 }}>
+                {submitting ? 'Please wait…' : isRegister ? 'Create account' : 'Log in'}
+              </button>
+            </div>
+            <p className="muted center" style={{ marginTop: 12 }}>
+              <button type="button" className="ghost" onClick={switchMode}>
+                {isRegister ? 'Have an account? Log in' : 'New here? Create an account'}
+              </button>
+            </p>
+          </form>
+        </div>
       </div>
     </main>
   );
