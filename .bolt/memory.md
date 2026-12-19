@@ -12,26 +12,24 @@
 
 ## Visual design & UX direction
 
-- **Implemented:** design-token stylesheet — Inter font, indigo/slate palette, 8px spacing scale, consistent radii, soft shadows, hover/focus states, responsive breakpoints.
+- Design-token stylesheet — Inter font, indigo/slate palette, 8px spacing scale, consistent radii, soft shadows, hover/focus states, responsive breakpoints.
 - Dark collapsible sidebar shell (`Shell.jsx`): logo, Dashboard/Applications nav, avatar with initials + name/email, logout; collapse state persisted. Dashboard (stats + 5 recent) and full Applications view; status-colored stat cards clickable to filter (click again clears). Inline SVG icons (`icons.jsx`). Rebranded auth screen.
 - Add/edit application form lives in a modal dialog (opens from both views; closes via X, overlay click, or Escape).
-- **Paused polish phases** (richer cards, skeletons/empty states/custom confirm, toasts, kanban, mobile bottom sheets, funnel chart, dark mode): on hold — **no UI changes until preview renders** (see Decisions).
+- Optional polish backlog (richer cards, skeletons/empty states/custom confirm, toasts, kanban, mobile bottom sheets, funnel chart, dark mode) still not started.
 
 ## Decisions, constraints & rationale
 
-- **UI FROZEN:** no UI changes until the Preview actually renders. Work targets runtime/infra only.
-- **Backend preserved as-is:** Node.js/Express + MongoDB/Mongoose; JWT auth flow untouched. Do not modify backend, MongoDB, Express APIs, or auth. No new features, no feature removals, no mock data; Supertest suite must keep passing.
+- **Preview confirmed working by user** (frontend renders); the earlier UI freeze no longer applies.
+- **Backend preserved as-is:** Node.js/Express + MongoDB/Mongoose; JWT auth flow untouched. Do not modify auth logic or Express APIs, no mock data, no Supabase/Firebase/Bolt Database. Supertest suite (15 tests) must keep passing — verified green after backend fixes.
 - React 18 + Vite; thin fetch client, `useApplications` hook with debounced reloads. Backend strengths preserved: per-user ownership scoping, mass-assignment whitelist, bcrypt hashing, unified auth errors, `{ data, meta }` pagination, status filter + search + whitelisted sorts.
-- **Root cause of preview failure (diagnosed):** the preview shell (`jsh`) can't resolve `vite` via npm script PATH injection; npm workspaces also hoist packages to root, leaving `client/node_modules` empty. `vite: command not found` occurred even via `npm --prefix client run dev`.
-- **Fix in place:** dependencies installed directly into the `client` folder (workspaces hoisting removed/overcome); root start script ensures client deps exist (self-healing) then launches Vite **directly via Node by file path** (`node node_modules/vite/bin/vite.js --host 0.0.0.0 --port 5173`) — bypasses shell PATH lookup entirely. `/api` proxied to Express on 5000.
-- **Verification standard (user-mandated):** only claim success after confirming the running dev server listens on 5173 — a production build alone is not proof. Last round: server confirmed started ("VITE ready", bound to all interfaces); user has not yet confirmed the Preview renders.
-- Sandbox may clear installed packages between checks — the self-healing start script mitigates this; reinstall/rebuild to verify if needed.
-- If preview still fails with server confirmed listening, remaining cause is Bolt's port forwarding — outside agent's inspectable scope; suggest restarting preview from the Bolt UI.
+- **Runtime fix (resolved):** preview now starts **both** API and frontend. Frontend launches Vite directly via Node by file path (`node node_modules/vite/bin/vite.js --host 0.0.0.0 --port 5173`), bypassing shell PATH issues; client deps self-heal at start (sandbox may clear installed packages). `/api` proxied to Express on 5000 — proxy config was always correct; earlier "Request failed" was solely the backend not running.
+- **DB fallback added (connection-layer only, no auth/logic changes):** when `MONGODB_URI` is unset, the DB layer boots a real **in-memory MongoDB** via Mongoose (pinned to an OS-compatible version). Data resets on backend restart until a persistent URI is provided.
+- Backend `.env` created with a securely generated random JWT secret (never exposed); file is gitignored.
+- Verification standard: confirm health endpoint (200) and end-to-end register/login before claiming success; production build alone is not proof.
 
 ## Open questions & assumptions
 
-- **Critical:** user must confirm the Preview now loads the React login page — sole priority until confirmed; no UI changes before that.
-- If preview still fails despite confirmed listening server: does Bolt forward a port other than 5173? Forwarding/firewall issue? (Not inspectable from agent side.)
-- Live data in preview requires Express API and MongoDB running separately; preview serves only the frontend.
-- Scope of optional polish items (kanban, funnel chart, mobile bottom sheets) undecided; dark mode desired but default theme (light vs. dark) unconfirmed.
-- Assumed JWT secret and Mongo URI come from environment; no credentials stored in memory.
+- User should reload preview and retest registration; confirm in-memory fallback is acceptable short-term vs. providing a persistent `MONGODB_URI` (e.g. Atlas).
+- Which optional polish item to tackle first (kanban, funnel chart, toasts, dark mode) undecided; default theme (light vs. dark) unconfirmed.
+- Assumed env vars come from environment/`.env`; no credentials, secrets, or tokens stored in memory.
+- Optional `PORT` (default 5000), `CLIENT_ORIGIN`, `JWT_EXPIRES_IN` (default 7d) not yet configured by user.
