@@ -33,3 +33,5 @@ button.danger { background:transparent; color:var(--danger); border:1px solid va
 .auth { max-width: 420px; }
 .auth h1 { text-align:center; margin-bottom:16px; }
 .center { text-align:center; margin-top:48px; }
+
+.followup-due { color: var(--danger); font-weight: 600; }

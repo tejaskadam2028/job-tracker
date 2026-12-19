@@ -2,8 +2,15 @@ import { STATUSES } from '../api/client.js';
 
 const fmt = (d) => new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 
+// Today is due if the follow-up date is today or earlier.
+const todayStr = () => new Date().toLocaleDateString('en-CA');
+const isDue = (a) =>
+  Boolean(a.followUpDate) &&
+  a.followUpDate.slice(0, 10) <= todayStr() &&
+  a.status !== 'Offer' && a.status !== 'Rejected';
+
 export default function ApplicationList({ items, loading, onEdit, onDelete, onStatus }) {
-  if (loading && !items.length) return <p className="muted">Loading…</p>;
+  if (loading && !items.length) return <p className="loading">Loading…</p>;
   if (!items.length) return <p className="muted">No applications found. Add your first one!</p>;
 
   return (
@@ -13,9 +20,9 @@ export default function ApplicationList({ items, loading, onEdit, onDelete, onSt
           <div className="item-main">
             <h3>{a.company} <span className="role">· {a.role}</span></h3>
             <p className="muted">
-              {fmt(a.appliedDate)}{a.location && ` · ${a.location}`}
-              {a.jobUrl && <> · <a href={a.jobUrl} target="_blank" rel="noreferrer">Job post</a></>}
+              {fmt(a.appliedDate)}{a.location && ` · ${a.location}`}{a.jobUrl && <> · <a href={a.jobUrl} target="_blank" rel="noreferrer">Job post</a></>}
             </p>
+            {a.followUpDate && <p className={`muted ${isDue(a) ? 'followup-due' : ''}`}>{fmt(a.followUpDate)} · Follow-up</p>}
             {a.notes && <p className="notes">{a.notes}</p>}
           </div>
           <div className="item-side">

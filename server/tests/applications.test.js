@@ -151,6 +151,16 @@ describe('applications (authenticated)', () => {
     expect((await as('get', '/api/applications/123')).status).toBe(400);
   });
 
+  it('stores an optional followUpDate and rejects an invalid one', async () => {
+    const withDate = await as('post', '/api/applications').send({ ...valid, followUpDate: '2026-12-25' });
+    expect(withDate.status).toBe(201);
+    expect(withDate.body.data.followUpDate).toContain('2026-12-25');
+    const without = await as('post', '/api/applications').send(valid);
+    expect(without.body.data.followUpDate).toBeUndefined();
+    const bad = await as('post', '/api/applications').send({ ...valid, followUpDate: 'not-a-date' });
+    expect(bad.status).toBe(400);
+  });
+
   it('returns stats per status including zeros', async () => {
     await as('post', '/api/applications').send(valid);
     await as('post', '/api/applications').send({ ...valid, status: 'Offer' });

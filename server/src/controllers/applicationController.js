@@ -5,7 +5,7 @@ const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 
 // Whitelist of writable fields (prevents mass-assignment of _id, timestamps, etc.)
-const WRITABLE_FIELDS = ['company', 'role', 'status', 'location', 'jobUrl', 'appliedDate', 'notes'];
+const WRITABLE_FIELDS = ['company', 'role', 'status', 'location', 'jobUrl', 'appliedDate', 'followUpDate', 'notes'];
 const SORT_OPTIONS = ['appliedDate', '-appliedDate', 'company', '-company', 'createdAt', '-createdAt'];
 
 const pickWritable = (body = {}) =>

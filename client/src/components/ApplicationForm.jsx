@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { STATUSES } from '../api/client.js';
 
-const empty = { company: '', role: '', status: 'Applied', location: '', jobUrl: '', appliedDate: '', notes: '' };
+const empty = { company: '', role: '', status: 'Applied', location: '', jobUrl: '', appliedDate: '', followUpDate: '', notes: '' };
 const toDateInput = (d) => (d ? new Date(d).toISOString().slice(0, 10) : '');
 
 export default function ApplicationForm({ editing, onSave, onCancel }) {
@@ -11,7 +11,7 @@ export default function ApplicationForm({ editing, onSave, onCancel }) {
   const [formError, setFormError] = useState('');
 
   useEffect(() => {
-    setForm(editing ? { ...empty, ...editing, appliedDate: toDateInput(editing.appliedDate) } : empty);
+    setForm(editing ? { ...empty, ...editing, appliedDate: toDateInput(editing.appliedDate), followUpDate: toDateInput(editing.followUpDate) } : empty);
     setErrors({});
     setFormError('');
   }, [editing]);
@@ -24,6 +24,7 @@ export default function ApplicationForm({ editing, onSave, onCancel }) {
     if (form.company.trim().length < 2) e.company = 'Company is required (min 2 characters)';
     if (form.role.trim().length < 2) e.role = 'Role is required (min 2 characters)';
     if (form.jobUrl && !/^https?:\/\/\S+\.\S+$/i.test(form.jobUrl)) e.jobUrl = 'Must start with http:// or https://';
+
     return e;
   };
 
@@ -37,6 +38,7 @@ export default function ApplicationForm({ editing, onSave, onCancel }) {
     try {
       const payload = { ...form };
       if (!payload.appliedDate) delete payload.appliedDate;
+      if (!payload.followUpDate) delete payload.followUpDate;
       await onSave(payload, editing?._id);
       if (!editing) setForm(empty);
     } catch (e) {
@@ -71,6 +73,7 @@ export default function ApplicationForm({ editing, onSave, onCancel }) {
         {field('appliedDate', 'Applied date', { type: 'date', max: new Date().toISOString().slice(0, 10) })}
         {field('location', 'Location', { maxLength: 100 })}
         {field('jobUrl', 'Job URL', { placeholder: 'https://…' })}
+        {field('followUpDate', 'Follow-up date', { type: 'date' })}
       </div>
       <label className={errors.notes ? 'invalid' : ''}>
         Notes
