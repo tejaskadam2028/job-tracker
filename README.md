@@ -136,13 +136,13 @@ Manual testing covers registration, login, application CRUD, status updates, sea
 ## 9. Screenshots and Demonstration
 
 ### Login and Registration
-![JobTrack Login](./login.png)
+![JobTrack Login](./Screenshot%20%282636%29.png)
 
 ### Dashboard
-![JobTrack Dashboard](./dashboard.png)
+![JobTrack Dashboard](./Screenshot%20%282635%29.png)
 
-### Applications Management
-![JobTrack Applications](./applications.png)
+### Application Interface
+![JobTrack Application](./Screenshot%20%282634%29.png)
 
 ## 10. AI-Assisted Development – Code0
 
