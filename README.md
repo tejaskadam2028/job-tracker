@@ -135,16 +135,16 @@ Manual testing covers registration, login, application CRUD, status updates, sea
 
 ## 9. Screenshots and Demonstration
 
-Add actual screenshots of:
-- Login and registration.
-- Dashboard.
-- Applications list.
-- Add/Edit modal.
-- Notifications and confirmation dialog.
+## Screenshots
 
-Store screenshots in `docs/screenshots/`.
+### Login and Registration
+![JobTrack Login](./login.png)
 
-The application currently runs locally; no hosted demonstration is provided.
+### Dashboard
+![JobTrack Dashboard](./dashboard.png)
+
+### Applications Management
+![JobTrack Applications](./applications.png)
 
 ## 10. AI-Assisted Development – Code0
 
