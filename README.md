@@ -135,8 +135,6 @@ Manual testing covers registration, login, application CRUD, status updates, sea
 
 ## 9. Screenshots and Demonstration
 
-## Screenshots
-
 ### Login and Registration
 ![JobTrack Login](./login.png)
 
